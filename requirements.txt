@@ -16,3 +16,7 @@ einops
 rasterio
 xarray
 netCDF4
+
+# special
+hydra-core
+onnxruntime-gpu 
