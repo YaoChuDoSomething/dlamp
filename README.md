@@ -12,6 +12,27 @@ This repository contains the codebase of `DLAMP.tw`, a pure data-driven regional
 Demo for Typhoon Muifa (2022). From left to right are: (a). ground truth, (b). prediction of Swin-Transformer (Pangu-weather) model and (c). Swin-Transformer predicts the mean field plus DDPM predicts the convections.
 
 # Build Environment
+## Method 1: UV (Recommended)
+This project uses `uv` for dependency management.
+
+1. **Install uv**
+   ```bash
+   pip install uv
+   # or
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+2. **Sync Environment**
+   ```bash
+   uv sync
+   ```
+
+3. **Activate Environment**
+   ```bash
+   source .venv/bin/activate
+   ```
+
+## Method 2: Conda / Pip
 activate a virtual envirionment, here use conda env
 ```
 conda create --name [env name] python=3.11 -y
