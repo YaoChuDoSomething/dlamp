@@ -34,3 +34,9 @@ ipython_config.py
 # Figures
 *.png
 *.gifml_20250627/
+
+# IDE/Editor
+.vscode/
+
+# Agent
+.agent/

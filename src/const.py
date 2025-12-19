@@ -13,10 +13,10 @@ CHECKPOINT_DIR = "./checkpoints/"
 LAND_SEA_MASK_PATH = "./assets/constant_masks/land_sea_mask_4km.npy"
 TOPOGRAPHY_MASK_PATH = "./assets/constant_masks/topography_mask_4km.npy"
 COUNTY_SHP_PATH = "./assets/town_shp/COUNTY_MOI_1090820.shp"
-STANDARDIZATION_PATH = "./assets/standardization/z_score_3h.json"
+STANDARDIZATION_PATH = "./assets/standardization/z_score_3h_20250627.json"
 DATA_PATH = "/wk2/yaochu/CASE_DATA/Pool/"  #"/work/dong1128/rwrf_data/"
 FIGURE_PATH = "./gallery/"
-DATA_CONFIG_PATH = "./config/data/rwrf_202502.yaml"
+DATA_CONFIG_PATH = "./config/data/rwrf_20250627.yaml"
 
 # Radar color bar
 DBZ_LV = np.arange(0, 66, 1)

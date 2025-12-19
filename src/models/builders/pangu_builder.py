@@ -84,13 +84,15 @@ class PanguBuilder(BaseBuilder):
             predict_iters=predict_iters,
         )
 
-    def build_trainer(self, logger) -> Trainer:
-        num_gpus = (
-            torch.cuda.device_count()
-            if self.kwargs.num_gpus is None
-            else self.kwargs.num_gpus
-        )
+    def build_trainer(self, logger, **kwargs) -> Trainer:
+        # Default to "auto" if not specified, allowing CPU or GPU
+        accelerator = kwargs.get("accelerator", self.kwargs.get("accelerator", "auto"))
+        # Default to "auto" for devices
+        devices = kwargs.get("devices", self.kwargs.get("devices", "auto"))
         strategy = getattr(self.kwargs, "strategy", "auto")
+
+        # Profiler support
+        profiler = kwargs.get("profiler", getattr(self.kwargs, "profiler", None))
 
         callbacks = []
         callbacks.append(LearningRateMonitor())
@@ -119,13 +121,11 @@ class PanguBuilder(BaseBuilder):
             min_steps=getattr(self.kwargs, "min_steps", -1),
             limit_train_batches=getattr(self.kwargs, "limit_train_batches", None),
             limit_val_batches=getattr(self.kwargs, "limit_val_batches", None),
-            accelerator="gpu",
-            devices=[i for i in range(num_gpus)],
+            accelerator=accelerator,
+            devices=devices,
             strategy=strategy,
             callbacks=callbacks,
-            # profiler=AdvancedProfiler(
-            #     dirpath="./profiler", filename=f"{self.__class__.__name__}"
-            # ),
+            profiler=profiler,
             precision=self.kwargs.precision,
         )
 

@@ -1,0 +1,35 @@
+{
+  "output": {
+    "file_path": "project-context.md",
+    "style": "markdown",
+    "header_text": "This is an AI-generated context file. It is optimized for token efficiency.",
+    "remove_comments": true,
+    "remove_empty_lines": true,
+    "show_file_stats": true,
+    "show_directory_structure": true,
+    "top_files_length": 10
+  },
+  "ignore": {
+    "custom_patterns": [
+      "**/__pycache__/**",
+      "*.lock",
+      "dist/",
+      ".git/",
+      ".vscode/",
+      "**/*.pyc",
+      "research_adk/",
+      "**/*.png",
+      "**/*.jpg",
+      "**/*.webp"
+    ],
+    "use_gitignore": true,
+    "use_default_ignore": true
+  },
+  "security": {
+    "enable_security_check": false
+  },
+  "compression": {
+    "enabled": true,
+    "keep_docstrings": true
+  }
+}

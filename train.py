@@ -28,8 +28,6 @@ def main(cfg: DictConfig) -> None:
     # prepare data
     data_list = DataCompose.from_config(cfg.data.train_data)
     data_manager = DataManager(data_list, **cfg.data, **cfg.lightning)
-    data_manager.setup("test")
-
     # model
     model_builder = get_builder(cfg.model.model_name)(
         hydra_oup_dir,
@@ -39,7 +37,19 @@ def main(cfg: DictConfig) -> None:
         **cfg.model,
         **cfg.lightning,
     )
-    model = model_builder.build_model(data_manager.test_dataloader())
+
+    # Safe Test Data Loading (Decoupling)
+    # Allows functionality on machines without test data while preserving callback features on CUDA machines
+    try:
+        data_manager.setup("test")
+        test_loader = data_manager.test_dataloader()
+    except Exception as e:
+        log.warning(
+            f"Could not setup test data: {e}. Proceeding without test_dataloader."
+        )
+        test_loader = None
+
+    model = model_builder.build_model(test_loader)
 
     # trainer
     wandb_logger = model_builder.wandb_logger()

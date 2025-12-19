@@ -1,7 +1,6 @@
-<div align="center">
-
 # Data-driven Limited Area Mesoscale Prediction for Taiwan (DLAMP.tw)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB)](https://www.python.org/downloads/release/python-310/)
+
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/downloads/release/python-312/)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.3.1-purple?logo=PyTorch&link=https%3A%2F%2Fpypi.org%2Fproject%2Ftorch%2F)
 ![PyTorch Lightning](https://img.shields.io/badge/PyTorch--lightning-2.2.4-blue?link=https%3A%2F%2Flightning.ai%2Fdocs%2Fpytorch%2F2.0.3%2Flevels%2Fcore_skills.html)
 </div>
@@ -17,25 +16,37 @@ This project uses `uv` for dependency management.
 
 1. **Install uv**
    ```bash
-   pip install uv
-   # or
    curl -LsSf https://astral.sh/uv/install.sh | sh
+   echo 'eval "$(uv generate-shell-completion bash)"' >> ~/.bashrc
+   echo 'eval "$(uvx --generate-shell-completion bash)"' >> ~/.bashrc
+   source ~/.bashrc
    ```
 
-2. **Sync Environment**
+2. **Clone the Project**
+   ```bash
+   git clone https://github.com/YaoChuDoSomething/dlamp.git
+   cd dlamp/
+   ```
+
+3. **Create Virtual Environment**
+   ```bash
+   # Create a virtual environment
+   uv venv
+   
+   # Activate the environment
+   source .venv/bin/activate
+   ```
+
+4. **Sync Dependencies**
+   `uv` will automatically install all dependencies defined in `pyproject.toml` and `uv.lock`.
    ```bash
    uv sync
-   ```
-
-3. **Activate Environment**
-   ```bash
-   source .venv/bin/activate
    ```
 
 ## Method 2: Conda / Pip
 activate a virtual envirionment, here use conda env
 ```
-conda create --name [env name] python=3.11 -y
+conda create --name [env name] python=3.12 -y
 conda activate [env name]
 ```
 install NVIDIA modulus package
@@ -50,7 +61,7 @@ pip3 install hydra-core --upgrade
 ```
 install onnxruntime according to your CUDA version, please check [onnxruntime_official](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#cuda-11x) for more details.
 ```
-pip install onnxruntime-gpu==1.18.0
+pip install onnxruntime-gpu==1.23.2
 ```
 
 # Quick Start

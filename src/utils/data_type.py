@@ -49,6 +49,7 @@ class Level(Enum):
         return obj
 
     # level_name = (description, code, nc_key)
+    Hpa50 = ("50 Hpa", "050", "50")
     Hpa100 = ("100 Hpa", "100", "100")
     Hpa150 = ("150 Hpa", "150", "150")
     Hpa200 = ("200 Hpa", "200", "200")
