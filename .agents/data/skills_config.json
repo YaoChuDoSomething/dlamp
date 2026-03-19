@@ -1,9 +1,0 @@
-{
-  "external_repos": [
-    {
-      "name": "claude-skills",
-      "path": "/wk2/yaochu/worktree/claude-skills",
-      "branch": "main"
-    }
-  ]
-}
