@@ -46,6 +46,9 @@ requirements.txt
 *.swp
 *.swo
 
+# Docs (Internal)
+docs/
+
 # AI Artifacts / Agents
 .agents/
 .gemini/
