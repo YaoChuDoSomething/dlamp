@@ -1,0 +1,28 @@
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H:%M:%S}
+  job:
+    chdir: False
+  output_subdir: .hydra
+  job_logging:
+    root:
+      level: DEBUG
+    handlers:
+      console:
+        level: INFO
+      file:
+        level: DEBUG
+
+lightning:
+  sampling_rate: 1
+  batch_size: 1 # must be 1 !!!
+  workers: 4
+
+defaults:
+  - data: rwrf_202412
+  - lightning: pangu_rwrf_202409
+  - model: pangu_rwrf_202412
+  - inference: pangu_rwrf_onnx
+  - plot: pangu_rwrf
+  - _self_
+  - override hydra/job_logging: default # default/disabled/custom
